@@ -1,0 +1,41 @@
+{
+  "name": "@jonaslimadev/gerencia-estacionamento",
+  "version": "1.0.0",
+  "type": "module",
+  "private": false,
+  "main": "./nuxt.config.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JonasLimaDev/gerencia-estacionamento.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "app",
+    "shared",
+    "nuxt.config.ts"
+  ],
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxi typecheck"
+  },
+  "dependencies": {
+    "@jonaslimadev/sgi-core-frontend": "^1.4.0"
+  },
+  "peerDependencies": {
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "nuxt": "^4.7.1",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3",
+    "vue-tsc": "^2.2.12"
+  }
+}
