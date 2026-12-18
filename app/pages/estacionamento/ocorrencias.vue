@@ -407,19 +407,6 @@ async function handleFileSelect(event: Event) {
 
 <template>
   <div class="w-full space-y-5">
-    <!-- Navegação do módulo -->
-    <nav aria-label="Navegação do Estacionamento" class="flex gap-2 overflow-x-auto pb-1">
-      <NuxtLink to="/estacionamento" class="btn btn-sm btn-neutral">
-        Consulta de Veículos
-      </NuxtLink>
-      <NuxtLink to="/estacionamento/proprietarios" class="btn btn-sm btn-neutral">
-        Proprietários & Veículos
-      </NuxtLink>
-      <NuxtLink to="/estacionamento/ocorrencias" class="btn btn-sm btn-confirm">
-        Ocorrências
-      </NuxtLink>
-    </nav>
-
     <!-- Barra de filtro por data e criação -->
     <CoreCard padding="sm">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
