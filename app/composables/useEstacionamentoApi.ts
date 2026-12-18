@@ -1,6 +1,7 @@
 // gerencia-estacionamento/app/composables/useEstacionamentoApi.ts
 import type {
   AnexoOcorrencia,
+  CategoriaOcorrencia,
   Ocorrencia,
   OcorrenciaPayload,
   Proprietario,
@@ -11,12 +12,7 @@ import type {
 } from '../../shared/types/estacionamento'
 import { normalizePlate } from '../utils/formatters'
 
-export interface CategoriaOcorrenciaItem {
-  id?: number | string
-  nome?: string
-  name?: string
-  label?: string
-}
+
 
 export function useEstacionamentoApi() {
   const config = useRuntimeConfig()
@@ -131,8 +127,8 @@ export function useEstacionamentoApi() {
   }
 
   // --- Ocorrências ---
-  async function listOccurrenceCategories(): Promise<Array<string | CategoriaOcorrenciaItem>> {
-    return await apiFetch<Array<string | CategoriaOcorrenciaItem>>('/api/ocorrencias/categorias/')
+async function listOccurrenceCategories(): Promise<CategoriaOcorrencia[]> {
+    return await apiFetch<CategoriaOcorrencia[]>('/api/ocorrencias/categorias/')
   }
 
   async function listAllOccurrences(): Promise<Ocorrencia[]> {
@@ -159,10 +155,17 @@ export function useEstacionamentoApi() {
     })
   }
 
-  async function uploadAttachment(occurrenceId: number, file: File): Promise<AnexoOcorrencia> {
+async function uploadAttachment(
+    occurrenceId: number,
+    file: File,
+    legenda?: string,
+  ): Promise<AnexoOcorrencia> {
     const formData = new FormData()
     formData.append('ocorrencia_id', String(occurrenceId))
-    formData.append('arquivo', file)
+    formData.append('anexo', file)
+    if (legenda?.trim()) {
+      formData.append('legenda', legenda.trim())
+    }
     return await apiFetch<AnexoOcorrencia>('/api/ocorrencias/anexo/upload/', {
       method: 'POST',
       body: formData,

@@ -39,29 +39,58 @@ export interface VeiculoPayload {
   proprietario_id: number
 }
 
+// CategoriaModelSchema
+export interface CategoriaOcorrencia {
+  id: number | null
+  nome: string
+  ativa: boolean
+}
+
+// ModelAnexosSchema
 export interface AnexoOcorrencia {
-  id: number
+  id: number | null
+  ocorrencia: number
   arquivo: string
-  nome?: string
-  criado_em?: string
+  legenda?: string | null
+  enviado_em: string
 }
 
+// ModelVeiculoSchema (retornado em ocorrências)
+export interface OcorrenciaVeiculo {
+  id?: number | null
+  tipo: string
+  placa: string
+  cor?: string | null
+  nome_proprietario?: string | null
+  proprietario_registrado?: number | null
+}
+
+// ModelOcorrenciaSchema
 export interface Ocorrencia {
-  id: number
+  id?: number | null
+  autor_sso_id?: number
+  autor_nome?: string | null
+  autor_email?: string | null
   categoria: string
+  veiculo: OcorrenciaVeiculo | null
+  anexos: AnexoOcorrencia[] | null
+  descricao: string
   local: string
   data: string
-  hora: string
-  descricao: string
-  placa?: string | null
-  anexos?: AnexoOcorrencia[]
+  hora?: string | null
+  created_at: string
+  updated_at: string
 }
 
+// SaveOcorrenciaSchema
 export interface OcorrenciaPayload {
-  categoria: string
+  categoria_id: number
+  descricao: string
   local: string
   data: string
   hora: string
-  descricao: string
-  placa?: string | null
+  placa: string | null
+  cor: string | null
+  tipo: string | null
+  nome_proprietario: string | null
 }
