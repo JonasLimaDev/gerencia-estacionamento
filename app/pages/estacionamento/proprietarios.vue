@@ -236,18 +236,7 @@ async function handleDeleteVehicle(owner: Proprietario, vehicle: Veiculo) {
 
 <template>
   <div class="w-full space-y-5">
-    <!-- Navegação do módulo -->
-    <nav aria-label="Navegação do Estacionamento" class="flex gap-2 overflow-x-auto pb-1">
-      <NuxtLink to="/estacionamento" class="btn btn-sm btn-neutral">
-        Consulta de Veículos
-      </NuxtLink>
-      <NuxtLink to="/estacionamento/proprietarios" class="btn btn-sm btn-confirm">
-        Proprietários & Veículos
-      </NuxtLink>
-      <NuxtLink to="/estacionamento/ocorrencias" class="btn btn-sm btn-neutral">
-        Ocorrências
-      </NuxtLink>
-    </nav>
+  
 
     <!-- Barra superior: título, botão adicionar e busca -->
     <CoreCard padding="sm">
